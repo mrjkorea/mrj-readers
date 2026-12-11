@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr. Jay's leveled readers</title>
+<link rel="stylesheet" href="home.css">
+<script src="https://mrjkorea.github.io/mrj-signin/mrj-auth.js"></script>
+<script src="https://mrjkorea.github.io/mrj-signin/mrj-auth-boot.js" data-mrj-app="readers" data-mrj-chip="on"></script>
+</head><body>
+<div class="hero">
+  <h1>Mr. Jay's leveled readers</h1>
+  <p>1185 books, Starter to Advanced. Pick a shelf, then pick a book.</p>
+  <div id="cont"></div>
+</div>
+<div class="wrap"><div class="shelves"><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-1/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-1/b/2259/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">Starter, A, B</div>
+  <div class="sc-n">135 books</div><div class="sc-p">1081 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-2/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-2/b/2277/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">C, D, E</div>
+  <div class="sc-n">127 books</div><div class="sc-p">1120 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-3/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-3/b/1165/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">F, G, H</div>
+  <div class="sc-n">135 books</div><div class="sc-p">1377 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-4/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-4/b/1038/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">I, J, K</div>
+  <div class="sc-n">130 books</div><div class="sc-p">1571 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-5/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-5/b/1398/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">L, M, N</div>
+  <div class="sc-n">117 books</div><div class="sc-p">1484 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-6/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-6/b/1039/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">O, P, Q</div>
+  <div class="sc-n">113 books</div><div class="sc-p">1470 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-7/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-7/b/1047/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">R, S, T</div>
+  <div class="sc-n">118 books</div><div class="sc-p">1585 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-8/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-8/b/1378/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">U, V, W</div>
+  <div class="sc-n">120 books</div><div class="sc-p">1627 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-9/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-9/b/1383/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">X, Y, Z</div>
+  <div class="sc-n">120 books</div><div class="sc-p">1670 pages</div></div>
+</a><a class="shelfcard" href="https://mrjkorea.github.io/mrj-readers-10/">
+  <div class="sc-img"><img loading="lazy" src="https://mrjkorea.github.io/mrj-readers-10/b/1033/assets/cover.jpg" alt=""></div>
+  <div class="sc-txt"><div class="sc-lv">Z1, Z2</div>
+  <div class="sc-n">70 books</div><div class="sc-p">1112 pages</div></div>
+</a></div></div>
+<script>
+fetch('sites.json').then(function(r){return r.json();}).then(function(M){
+  var books = M.books, byId = {};
+  books.forEach(function(b){ byId[b.id] = b; });
+  function paint(state){
+    var books2 = state && state.books || {};
+    var best = null;
+    Object.keys(books2).forEach(function(id){
+      var b = books2[id]; if (!b || !b.seen) return;
+      if (!best || b.seen > best.seen) best = {id:id, seen:b.seen, b:b};
+    });
+    var host = document.getElementById('cont');
+    if (!best || !byId[best.id]) { host.innerHTML = '<div class="cont off">Sign in and open a book. Your place is saved here.</div>'; return; }
+    var m = byId[best.id];
+    var pct = best.b.quiz ? (' quiz ' + best.b.quiz.right + '/' + best.b.quiz.total) : '';
+    host.innerHTML = '<a class="cont" href="https://mrjkorea.github.io/mrj-readers-' + m.site + '/b/' + m.id + '/index.html">' +
+      '<span class="cl">Continue</span><span class="ct">' + m.title + '</span>' +
+      '<span class="cm">Level ' + m.level + pct + '</span><span class="ca">▶</span></a>';
+  }
+  paint(null);
+  if (window.MRJ_AUTH && MRJ_AUTH.loadPack) {
+    MRJ_AUTH.loadPack('readers').then(function(r){
+      if (r && r.ok && r.progress_json) { try { paint(JSON.parse(r.progress_json)); } catch(e){} }
+    }).catch(function(){});
+  }
+});
+</script>
+</body></html>
