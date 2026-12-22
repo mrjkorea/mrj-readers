@@ -38,10 +38,20 @@
   .dsc-rule{align-self:center}.dsc-examples,.dsc-bigwords{justify-content:center}.dsc-hint{max-width:100%}
 }
 @media(max-width:520px){
-  .dsc-right{padding:4px 14px 18px}
-  .stage .dsc-card .dsc-headbtn{height:205px;width:195px;min-height:180px!important}
-  .dsc-tap{font-size:13px;padding:7px 13px}
-  .dsc-bigwords{gap:9px}.dsc-bigwords .dsc-bigword{font-size:42px;padding:7px 13px}
-  .dsc-word{font-size:31px;padding:7px 14px}
-  .dsc-big.dsc-small{font-size:34px}
+  .dsc-left{padding:8px 10px 6px}
+  .stage .dsc-card .dsc-headbtn{height:155px;width:150px;min-height:145px!important}
+  .dsc-speaker{width:38px;height:38px;font-size:18px}
+  .dsc-tap{font-size:12.5px;padding:6px 12px;margin-top:0}
+  .dsc-dots{margin-top:8px}
+  .dsc-tapcount{margin-top:5px;font-size:12px}
+  .dsc-right{padding:2px 12px 14px}
+  .dsc-kicker{font-size:11px;margin-bottom:4px}
+  .dsc-big{font-size:54px;margin-bottom:4px}
+  .dsc-big.dsc-medium{font-size:44px}
+  .dsc-big.dsc-small{font-size:30px}
+  .dsc-label{font-size:19px;margin-bottom:6px}
+  .dsc-rule{font-size:17px;padding:6px 12px;margin:2px 0 8px}
+  .dsc-word{font-size:27px;padding:5px 12px}
+  .dsc-bigwords{gap:9px}.dsc-bigwords .dsc-bigword{font-size:34px;padding:5px 11px}
+  .dsc-hint{font-size:14px;margin-top:8px}
 }
